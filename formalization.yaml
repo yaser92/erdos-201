@@ -1,0 +1,112 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 201: G₃(14) = G₃(15) = G₃(16) = 7"
+  description: >-
+    G₃(N) is the largest m such that every set of N integers contains m elements with no three-term
+    arithmetic progression (Riddell's function, Erdős Problem 201). Riddell showed G₃(14) ≤ 7 and expected
+    equality (Erdős, "Problems and results on combinatorial number theory", 1973, p. 119); Erdős and Graham
+    (1979, p. 333) later write that Riddell shows G₃(14) = 7, but we have not found that proof in print. This project
+    proves in Lean that every set of 14 integers contains 7 elements with no three-term progression, so
+    G₃(14) = 7. A 16-element set whose largest progression-free subset has 7 elements then gives
+    G₃(15) = G₃(16) = 7. The statement uses the definitions of ErdosProblems/201.lean from
+    google-deepmind/formal-conjectures. The proof is computer-assisted: writing the integers as
+    x₀ < … < x₁₃ and assuming every 7 of them contain a progression, a case analysis on which triples are
+    progressions (found by a clause-learning search) is closed by 1,038,231 integer certificates. Each
+    certificate adds integer multiples of known progressions x_a + x_c = 2x_b to a multiple of
+    2x_b − x_a − x_c and obtains a non-negative, non-zero combination of the gaps x_{j+1} − x_j, so the
+    triple's sign is fixed. A checker for these certificates is proved correct in Lean and run by the
+    kernel; native_decide is not used. The general question of Problem 201 is not addressed.
+  authors: ["Yasser"]
+  responsible_maintainers: ["Yasser"]
+  license: "Apache-2.0"
+sources:
+  - title: "Erdős Problem 201"
+    type: "web discussion"
+    id: "https://www.erdosproblems.com/201"
+    relationship: "background"
+    note: "States the problem for integers and lists G₃(14) ≤ 7 and R₃(14) = 8 (page last edited 8 April 2026, read 18 December 2026)."
+  - title: "Problems and results on combinatorial number theory"
+    authors: ["P. Erdős"]
+    type: "paper"
+    id: "doi:10.1016/b978-0-7204-2262-7.50017-x"
+    location: "p. 119"
+    relationship: "background"
+    note: "In A Survey of Combinatorial Theory (North-Holland, 1973), pp. 117–138. Defines g_k(n) for n real numbers, reports Riddell's bound g₃(14) ≤ 7 and his expectation that g₃(14) = 7."
+  - title: "On sets of integers containing no l terms in arithmetic progression"
+    authors: ["J. Riddell"]
+    type: "paper"
+    id: "Nieuw Arch. Wisk. (3) 17 (1969), 204–209"
+    relationship: "background"
+    note: "Not read. Title and citation as given in Abbott–Liu–Riddell (1974), reference 7."
+  - title: "Old and new problems and results in combinatorial number theory: van der Waerden's theorem and related topics"
+    authors: ["P. Erdős", "R. L. Graham"]
+    type: "paper"
+    id: "https://static.renyi.hu/~p_erdos/1979-07.pdf"
+    location: "p. 333"
+    relationship: "independently-proves"
+    contributors:
+      - name: "J. Riddell"
+        role: "credited there with showing g₃(14) = 7"
+    note: >-
+      L'Enseignement Mathématique 25 (1979), pp. 325–344; Zbl 0434.10002. States that Riddell shows
+      g₃(14) = 7 but r₃(14) = 8, gives no proof, notes that it is not known whether g₃(n) < r₃(n) for
+      infinitely many n, and asks whether r₃(n)/g₃(n) → 1. This repository proves G₃(14) = 7 independently,
+      without Riddell's argument, which we have not found in print: Erdős (1973) reports only his upper bound
+      and expectation of equality, Abbott–Liu–Riddell (1974) give g(14, 3) ≤ 7, and erdosproblems.com/201
+      lists G₃(14) ≤ 7. The values G₃(15) = G₃(16) = 7 and the 16-element set used for them are not in the
+      sources we read. Not read: Riddell 1969, the Erdős–Graham 1980 monograph, Guy's Unsolved Problems in
+      Number Theory (E10).
+  - title: "On sets of integers not containing arithmetic progressions of prescribed length"
+    authors: ["H. L. Abbott", "A. C. Liu", "J. Riddell"]
+    type: "paper"
+    id: "doi:10.1017/s144678870001990x"
+    relationship: "background"
+    note: "J. Austral. Math. Soc. 18 (1974), 188–193. Still gives g(14, 3) ≤ 7 < f(14, 3) = 8 with Riddell's 14-element set."
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "The definitions in Challenge.lean are copied from ErdosProblems/201.lean and FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean (Apache 2.0), with docstrings added. No proof code is taken from there."
+  - id: "https://github.com/miniminer-droid/lean-formalisations/pull/4"
+    relationship: "independent"
+    note: "Proves G₃(N) for N ≤ 13 and 6 ≤ G₃(N) ≤ 7 for N = 14, 15, 16 in Lean. This repository settles those three values with its own code; nothing from that pull request is used."
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B25", "05D10"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code (desktop app)"
+      tool_setup: >-
+        AI-assisted. Lean 4.36.0 with Mathlib; C programs written for this project (search/); CaDiCaL and
+        Glucose SAT solvers for earlier cross-checks; nanoda and con-ron as independent checkers. Helper
+        agents on smaller Claude models read web pages for the literature search.
+  notes: >-
+    The person named above chose the problem from a shortlist and approved each step. The search programs,
+    the certificates, the Lean checker and its correctness proof, the README and this metadata were written
+    by the AI agent. Before the Lean proof, two SAT runs over the order types of 14 numbers and a separate
+    case search (search/tree.c) found no counterexample.
+status:
+  scope: "G₃(N) for N = 14, 15, 16 only. The asymptotic question of Problem 201 is not addressed."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Erdos201.G_three_eq_seven"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+fidelity:
+  divergences: >-
+    Erdős states Riddell's function for real numbers; formal-conjectures and this repository use integers.
+    The values agree, because a finite set of reals can be replaced by integers with the same order and the
+    same three-term progressions, but that equivalence is not proved here.
+review:
+  status: "unchecked"
+  notes: >-
+    No human has reviewed the proof. Machine checks only: the Lean kernel during lake build; lake comparator
+    (Lean 4.36.0) on Challenge.lean and Solution.lean; the exported proof replayed by nanoda 0.4.17, by con-ron
+    from the Lean 4.36.0 toolchain, and by the con-ron binary Palomar pins for this toolchain (from the Lean
+    v4.37.0-rc2 Linux release, SHA-256 checked).
+acknowledgements: "Mathlib; the formal-conjectures project for the statement of Problem 201."
