@@ -1,5 +1,7 @@
 # Erdős Problem 201: G₃(14) = G₃(15) = G₃(16) = 7
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-19-000281.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-19-000281)
+
 G₃(N) is the largest m such that every set of N integers contains m elements with no three-term arithmetic
 progression (Riddell's function). Riddell showed G₃(14) ≤ 7 with the set {0,2,3,4,6,7,8,10,11,12,14,15,16,18}
 and expected G₃(14) = 7 (Erdős 1973, p. 119). Erdős and Graham (1979, p. 333) later write that Riddell shows
